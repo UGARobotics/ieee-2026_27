@@ -1,0 +1,12 @@
+# Motor pins
+#TODO: FIX PLACEHOLDERS
+MOTORLEFTIN1 = 24
+MOTORLEFTIN2 = 25
+MOTORRIGHTIN1 = 20
+MOTORRIGHTIN2 = 21
+
+# Drivetrain constants
+MAXSPEED = 0.5
+
+# Debug constants
+DEBUG_CAMERA = True
