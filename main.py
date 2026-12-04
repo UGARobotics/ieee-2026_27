@@ -1,4 +1,4 @@
-from Motor import Drivetrain
+from motor import Drivetrain
 import Constants
 import time
 
