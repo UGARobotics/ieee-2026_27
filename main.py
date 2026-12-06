@@ -1,9 +1,11 @@
 from motor import Drivetrain
 import Constants
 import time
+import Vision
 
 drivetrain = Drivetrain(Constants.MOTORLEFTIN1, Constants.MOTORLEFTIN2,
                         Constants.MOTORRIGHTIN1, Constants.MOTORRIGHTIN2)
+camTest = Vision()
 
 # FOR THIS THING MAKE SURE THAT YOU CAN CALL THE MOVE METHODS REPEATEDLY IN A LOOP SINCE ITLL MAKE THE CODE EASIER TO READ
 
@@ -36,3 +38,5 @@ print(drivetrain.getRightSpeed)
 print(drivetrain.isMoving())
 
 drivetrain.brake()
+
+camTest.testVision()
