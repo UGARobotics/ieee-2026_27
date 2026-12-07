@@ -1,7 +1,6 @@
 from picamera2 import Picamera2
 import cv2
 from  pupil_apriltags import Detector
-import numpy
 import Constants
 import time
 
@@ -26,7 +25,7 @@ class Vision:
 
     #Converts the capture array into grayscale so it can be used with the pupil_apriltags library
     def createGrayscale(self, array):
-        return cv2.cvtColor(array, cv2.COLOR_RGB2GRAY)
+        return cv2.cvtColor(array, cv2.COLOR_BGR2GRAY)
 
     #Get the results found in the grayscale array
     def getResults(self, grayscaleArray):
@@ -34,7 +33,10 @@ class Vision:
 
     #Get the id from the results
     def getFiducialId(self, results):
-        return results.tag_id
+        ids = list()
+        for result in results:
+            ids.append(result)
+        return ids
 
     #Simple method that gets the fiducial id of tags seen by calling getCaptureArray, then createGrayscale, then getResults, and finally getFiducialId
     def simpleId(self):
@@ -46,10 +48,14 @@ class Vision:
     #Simple test method to see if the camera can actually detect apriltags
     def testVision(self):
         self.startCam()
-        if Constants.DEBUG_CAMERA:
-            while True:
-                fiducialId = self.simpleId()
+        try:
+            if Constants.DEBUG_CAMERA:
+                while True:
+                    fiducialId = self.simpleId()
 
-                print(fiducialId)
-                time.sleep(.5)
-        self.stopCam()
+                    print(fiducialId)
+                    time.sleep(.5)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            self.stopCam()
