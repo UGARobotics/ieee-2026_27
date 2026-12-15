@@ -35,7 +35,7 @@ class Vision:
     def getFiducialId(self, results):
         ids = list()
         for result in results:
-            ids.append(result)
+            ids.append(result.tag_id)
         return ids
 
     #Simple method that gets the fiducial id of tags seen by calling getCaptureArray, then createGrayscale, then getResults, and finally getFiducialId
@@ -52,10 +52,11 @@ class Vision:
             if Constants.DEBUG_CAMERA:
                 while True:
                     fiducialId = self.simpleId()
-
+                    cv2.imshow("output", self.createGrayscale(self.getCaptureArray()))
+                    cv2.waitKey(1)
                     print(fiducialId)
-                    time.sleep(.5)
         except KeyboardInterrupt:
             pass
         finally:
+            cv2.destroyAllWindows()
             self.stopCam()
