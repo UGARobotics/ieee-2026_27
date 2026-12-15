@@ -27,6 +27,9 @@ class Vision:
     def createGrayscale(self, array):
         return cv2.cvtColor(array, cv2.COLOR_BGR2GRAY)
 
+    def flipArray(self, array):
+        return cv2.rotate(array, cv2.ROTATE_180)
+
     #Get the results found in the grayscale array
     def getResults(self, grayscaleArray):
         return self.detector.detect(img=grayscaleArray)
@@ -42,8 +45,9 @@ class Vision:
     def simpleId(self):
         return self.getFiducialId(
             self.getResults(
-                self.createGrayscale(
-                    self.getCaptureArray())))
+                self.flipArray(
+                    self.createGrayscale(
+                        self.getCaptureArray()))))
 
     #Simple test method to see if the camera can actually detect apriltags
     def testVision(self):
@@ -52,7 +56,7 @@ class Vision:
             if Constants.DEBUG_CAMERA:
                 while True:
                     fiducialId = self.simpleId()
-                    cv2.imshow("output", self.createGrayscale(self.getCaptureArray()))
+                    cv2.imshow("output", self.flipArray(self.createGrayscale(self.getCaptureArray())))
                     cv2.waitKey(1)
                     print(fiducialId)
         except KeyboardInterrupt:
